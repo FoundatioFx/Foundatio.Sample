@@ -131,11 +131,11 @@ The AppHost demonstrates real-world scale-out:
 
 ```csharp
 // AppHost/Program.cs
-builder.AddProject<Projects.Samples_Web>("web")
+builder.AddDotnetProject("web", "../Samples.Web/Samples.Web.csproj")
     .WithEnvironment("RunJobsInProcess", "false")   // API does NOT run jobs
     .WithHttpHealthCheck("/health");
 
-builder.AddProject<Projects.Samples_Jobs>("jobs")
+builder.AddDotnetProject("jobs", "../Samples.Jobs/Samples.Jobs.csproj")
     .WithReplicas(3);                                // 3 workers competing for queue items
 ```
 

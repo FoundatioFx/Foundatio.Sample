@@ -1,18 +1,16 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.3.0">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <IsAspireHost>true</IsAspireHost>
     <UserSecretsId>d5a759f0-ec9e-4c50-9e78-4bf0784bcb6d</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Redis" Version="13.3.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Samples.Web\Samples.Web.csproj" />
-    <ProjectReference Include="..\Samples.Jobs\Samples.Jobs.csproj" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.2" />
+    <!-- Aspire.Hosting pins a version with a known vulnerability (GHSA-r5w3-c3gf-w53h). Remove once Aspire updates it. -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
