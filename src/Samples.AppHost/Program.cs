@@ -3,14 +3,14 @@ var builder = DistributedApplication.CreateBuilder(args);
 var redis = builder.AddRedis("Redis")
     .WithLifetime(ContainerLifetime.Persistent);
 
-builder.AddProject<Projects.Samples_Web>("web")
+builder.AddDotnetProject("web", "../Samples.Web/Samples.Web.csproj")
     .WithReference(redis)
     .WaitFor(redis)
     .WithEnvironment("RunJobsInProcess", "false")
     .WithHttpHealthCheck("/health")
     .WithExternalHttpEndpoints();
 
-builder.AddProject<Projects.Samples_Jobs>("jobs")
+builder.AddDotnetProject("jobs", "../Samples.Jobs/Samples.Jobs.csproj")
     .WithReference(redis)
     .WaitFor(redis)
     .WithReplicas(3);
